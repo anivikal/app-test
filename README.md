@@ -1,6 +1,6 @@
 # Task Tracker
 
-A simple, dependency-free task tracker. This first version is the clean baseline: no intentional bugs have been added. The API and browser UI share an in-memory store, so tasks reset when the app restarts.
+A simple, dependency-free task tracker. The API and browser UI share an in-memory store, so tasks reset when the app restarts.
 
 ## Run with Docker
 

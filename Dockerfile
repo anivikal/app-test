@@ -10,9 +10,6 @@ WORKDIR /app
 COPY app.py .
 COPY static ./static
 
-# Install psutil
-RUN pip install --no-cache-dir psutil
-
 RUN useradd --system --uid 10001 app
 
 USER app

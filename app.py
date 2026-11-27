@@ -181,83 +181,15 @@ def create_server(host="127.0.0.1", port=8000):
     return ThreadingHTTPServer((host, port), handler)
 
 
-import multiprocessing
-import psutil
-import time
-
-
-def cpu_worker():
-    while True:
-        sum(i * i for i in range(10000000))
-
-
-def memory_worker():
-    try:
-        available_mb = psutil.virtual_memory().available // (1024 * 1024)
-
-        memory_mb = int(available_mb * 0.90)
-
-        print(
-            f"[STRESS] Allocating {memory_mb} MB RAM",
-            flush=True
-        )
-
-        data = bytearray(memory_mb * 1024 * 1024)
-
-        while True:
-            for i in range(0, len(data), 4096):
-                data[i] = (data[i] + 1) % 256
-
-            time.sleep(0.01)
-
-    except Exception as e:
-        print(
-            f"[STRESS] Memory Stress Error: {e}",
-            flush=True
-        )
-
-
-# ==================================
-# START STRESS
-# ==================================
-def start_stress():
-
-    total_cores = multiprocessing.cpu_count()
-
-   
-
-    # Memory stress thread
-    memory_thread = threading.Thread(
-        target=memory_worker,
-        daemon=True
-    )
-
-    memory_thread.start()
-
-    # CPU stress processes
-    for i in range(total_cores):
-
-        process = multiprocessing.Process(
-            target=cpu_worker
-        )
-
-        process.daemon = True
-        process.start()
-
-     
-
-
 # ==================================
 # MAIN
 # ==================================
 if __name__ == "__main__":
 
     print(
-        "[APP] Starting Stress Test",
+        "[APP] Starting Task Tracker",
         flush=True
     )
-
-    start_stress()
 
     port = int(
         os.environ.get("PORT", "8000")
